@@ -8,9 +8,12 @@ html,body{
     margin:0;
     width:100%;
     height:100%;
-    background:#111;
-    color:#fff;
-    font-family:Arial,Helvetica,sans-serif;
+    background-color:#04050a;
+    background-image:
+      repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.22) 2px, rgba(0,0,0,0.22) 4px),
+      radial-gradient(circle at 50% 0%, #0d1b2e 0%, #04050a 62%);
+    color:#e8f6ff;
+    font-family:"Courier New","DejaVu Sans Mono",monospace;
     overflow:hidden;
 }
 body{
@@ -19,71 +22,111 @@ body{
     justify-content:center;
 }
 #cache-box{
-    width:min(760px,88vw);
+    width:760px;
+    max-width:88%;
     text-align:center;
 }
 h1{
-    margin:0 0 8px;
-    font-size:clamp(20px,5vw,30px);
-    font-weight:800;
+    margin:0 0 10px;
+    font-size:34px;
+    font-weight:bold;
+    letter-spacing:5px;
+    color:#2fe9ff;
+    text-shadow:0 0 18px rgba(47,233,255,0.65);
 }
+h1 .lg-b{ color:#ff35cf; text-shadow:0 0 18px rgba(255,53,207,0.65); }
 #subtitle{
-    margin:0 0 28px;
-    color:#8f9198;
-    font-weight:700;
+    margin:0 0 30px;
+    color:#ffd23f;
+    font-weight:bold;
+    letter-spacing:10px;
+    font-size:16px;
+    text-transform:uppercase;
+    text-shadow:0 0 12px rgba(255,210,63,0.40);
 }
 #status{
-    font-size:1.15rem;
-    font-weight:800;
+    font-size:20px;
+    font-weight:bold;
     margin-bottom:10px;
+    color:#b6ff2e;
+    letter-spacing:1px;
+    text-shadow:0 0 12px rgba(182,255,46,0.45);
 }
 #detail{
     min-height:20px;
-    color:#6f7076;
-    font-size:.9rem;
+    color:#7fa6c9;
+    font-size:14px;
+    letter-spacing:1px;
 }
 .bar{
     width:100%;
-    height:18px;
-    margin-top:22px;
-    background:#242529;
-    border:1px solid #3b3c42;
-    border-radius:999px;
+    height:20px;
+    margin-top:24px;
+    background:#0a1220;
+    border:2px solid #2fe9ff;
+    border-radius:10px;
     overflow:hidden;
+    box-shadow:inset 0 0 18px rgba(47,233,255,0.15), 0 0 14px rgba(47,233,255,0.20);
 }
 #fill{
     width:0%;
     height:100%;
-    background:#2f78c4;
-    transition:width .15s linear;
+    background:#2fe9ff;
+    box-shadow:0 0 14px rgba(47,233,255,0.70);
 }
 #percent{
-    margin-top:10px;
-    color:#9bbfe3;
-    font-weight:800;
+    margin-top:12px;
+    color:#2fe9ff;
+    font-weight:bold;
+    letter-spacing:3px;
+    text-shadow:0 0 12px rgba(47,233,255,0.55);
 }
 #back{
-    margin-top:28px;
+    margin-top:30px;
     display:inline-block;
-    padding:12px 22px;
-    border-radius:10px;
-    border:1px solid #3c78ad;
-    background:#1c3852;
-    color:#fff;
-    font-weight:800;
+    padding:12px 26px;
+    border-radius:8px;
+    border:3px solid #ff35cf;
+    background:rgba(255,53,207,0.09);
+    color:#ff9ee6;
+    font-family:inherit;
+    font-weight:bold;
+    font-size:18px;
+    letter-spacing:2px;
     text-decoration:none;
+    box-shadow:inset 0 0 18px rgba(255,53,207,0.12), 0 0 14px rgba(255,53,207,0.18);
+}
+.foot{
+    margin-top:34px;
+    padding-top:20px;
+    border-top:2px solid #12233a;
+}
+.foot-brand{
+    font-size:30px;
+    font-weight:bold;
+    letter-spacing:3px;
+    color:#2fe9ff;
+    text-shadow:0 0 16px rgba(47,233,255,0.55);
+}
+.foot-brand .lg-b{ color:#ff35cf; text-shadow:0 0 16px rgba(255,53,207,0.55); }
+.foot-brand .dot{ color:#4e6b88; text-shadow:none; }
+.foot-brand a{ color:#b6ff2e; text-decoration:none; text-shadow:0 0 14px rgba(182,255,46,0.55); }
+@media(max-width:650px){
+    h1{ font-size:22px; letter-spacing:2px; }
+    .foot-brand{ font-size:20px; letter-spacing:1px; }
 }
 </style>
 </head>
 <body>
 <div id="cache-box">
-    <h1>ATARIshop PS4 Host</h1>
+    <h1><span class="lg-a">ATARI</span><span class="lg-b">shop</span> PS4 Host</h1>
     <p id="subtitle">Cache</p>
     <div id="status">Preparing cache...</div>
     <div id="detail"></div>
     <div class="bar"><div id="fill"></div></div>
     <div id="percent">0%</div>
     <a id="back" href="index.html">Back to ATARIshop</a>
+    <div class="foot"><span class="foot-brand"><span class="lg-a">ATARI</span><span class="lg-b">shop</span> <span class="dot">&middot;</span> <a href="tel:01102994153">01102994153</a></span></div>
 </div>
 
 <script>
