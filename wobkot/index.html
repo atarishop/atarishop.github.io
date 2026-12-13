@@ -12,13 +12,13 @@
 <style>
 
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:#0c0c0f;color:#fff;font:16px/1.45 Arial,sans-serif}
+html,body{margin:0;min-height:100%;background-color:#04050a;background-image:repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px, rgba(0,0,0,0.22) 2px, rgba(0,0,0,0.22) 4px), radial-gradient(circle at 50% 0%, #0d1b2e 0%, #04050a 62%);color:#e8f6ff;font:16px/1.45 "Courier New","DejaVu Sans Mono",monospace}
 body{min-height:100vh;display:flex;flex-direction:column}
-h1{font-size:24px;margin:0 0 2px;color:#eceff4;font-weight:600}
-#stage{font-size:24px;padding:9px 13px;border-radius:6px;margin-bottom:12px;background:#1b2430;border-left:8px solid #5e81ac}
-#stage.ok{background:#16281c;border-left-color:#47c76a;color:#b8f0c6}
-#stage.bad{background:#1b2430;border-left-color:#5e81ac;color:#d8dee9}
-#scr{font-size:15px;color:#6d7788;margin:0 0 10px;white-space:pre;overflow:hidden;min-height:1.3em}
+h1{font-size:26px;margin:0 0 2px;color:#2fe9ff;font-weight:bold;letter-spacing:4px;text-shadow:0 0 18px rgba(47,233,255,0.60)}
+#stage{font-size:24px;padding:11px 15px;border-radius:8px;margin-bottom:12px;background:rgba(47,233,255,0.07);border-left:8px solid #2fe9ff;color:#eafcff;letter-spacing:1px;box-shadow:inset 0 0 20px rgba(47,233,255,0.10), 0 0 14px rgba(47,233,255,0.16)}
+#stage.ok{background:rgba(182,255,46,0.10);border-left-color:#b6ff2e;color:#d8ff92}
+#stage.bad{background:rgba(255,53,207,0.10);border-left-color:#ff35cf;color:#ffc9ef}
+#scr{font-size:15px;color:#7fa6c9;margin:0 0 10px;white-space:pre;overflow:hidden;min-height:1.3em}
 #nav{display:none !important;margin:0 0 14px}
 #nav a{display:inline-block;margin:0 12px 8px 0;padding:10px 18px;background:#1b2430;border:2px solid #3b4756;border-radius:6px;color:#d8dee9;text-decoration:none;font-size:20px}
 #nav a.primary{border-color:#5e81ac;background:#223146;color:#cfe3ff}
@@ -55,14 +55,19 @@ body.quiet #stage{font-size:34px}
 #main-content > .app-view.selected{opacity:1 !important;pointer-events:auto !important}
 #console-view{display:flex;flex-direction:column;align-items:stretch;overflow:hidden}
 #Header,#footer{display:block}
-body.quiet{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;padding:0;margin:0;overflow:hidden;align-items:stretch;justify-content:stretch;background:#0c0c0f;color:#fff;font-family:Arial,sans-serif}
+body.quiet{display:grid;grid-template-rows:auto 1fr auto;width:100%;height:100vh;padding:0;margin:0;overflow:hidden;align-items:stretch;justify-content:stretch;background:#04050a;color:#e8f6ff;font-family:"Courier New","DejaVu Sans Mono",monospace}
 body.quiet #Header{display:block;padding:.5rem;text-align:center}
-body.quiet #Header h1{display:block;margin:.5rem 0;color:#fff;font-size:1.5rem;font-weight:bold}
-body.quiet #Header p{margin:.25rem 0;color:#ccc;font-size:1rem}
-body.quiet #footer{display:block;padding:.5rem;color:#ccc;text-align:center;font-size:.8rem}
+body.quiet #Header h1{display:block;margin:.5rem 0;color:#2fe9ff;font-size:1.6rem;font-weight:bold;letter-spacing:5px;text-shadow:0 0 18px rgba(47,233,255,0.60)}
+body.quiet #Header p{margin:.25rem 0;color:#ffd23f;font-size:.85rem;letter-spacing:6px;text-transform:uppercase;text-shadow:0 0 12px rgba(255,210,63,0.40)}
+body.quiet #footer{display:block;padding:.5rem;color:#4e6b88;text-align:center;font-size:.8rem}
 #scr,#console{display:none !important}
-#liveLog{position:absolute;z-index:1000;top:76px;left:2rem;right:2rem;box-sizing:border-box;height:1.45em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;padding:0 .5rem;color:#fff;font:700 14px/1.45 monospace;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none}
-footer{position:fixed;bottom:0;left:0;right:0;padding:13px 8px;text-align:center;background:rgba(12,12,15,.94);color:#d6d6d6;font-size:13px}
+#liveLog{position:absolute;z-index:1000;top:76px;left:2rem;right:2rem;box-sizing:border-box;height:1.45em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:center;padding:0 .5rem;color:#2fe9ff;font:700 14px/1.45 monospace;text-shadow:0 0 12px rgba(47,233,255,0.55), 0 1px 3px rgba(0,0,0,.9);pointer-events:none}
+footer{position:fixed;bottom:0;left:0;right:0;padding:10px 8px 14px;text-align:center;background:rgba(4,5,10,.94);color:#4e6b88;font-size:13px;letter-spacing:2px;border-top:2px solid #12233a}
+footer .foot-brand{display:inline-block;margin-top:6px;font-size:30px;font-weight:bold;letter-spacing:3px;color:#2fe9ff;text-shadow:0 0 16px rgba(47,233,255,0.55)}
+footer .foot-brand .lg-b{color:#ff35cf;text-shadow:0 0 16px rgba(255,53,207,0.55)}
+footer .foot-brand .dot{color:#4e6b88;text-shadow:none}
+footer .foot-brand a{color:#b6ff2e;text-decoration:none;text-shadow:0 0 14px rgba(182,255,46,0.55)}
+@media(max-width:650px){ footer .foot-brand{font-size:20px;letter-spacing:1px} }
 </style>
 </head>
 
@@ -94,7 +99,7 @@ footer{position:fixed;bottom:0;left:0;right:0;padding:13px 8px;text-align:center
 </div>
 <pre id="scr" aria-label="Host log" hidden></pre>
 <div id="console" hidden></div>
-<footer>ATARIshop Host &middot; Designed by Karo Sharifi</footer>
+<footer>ATARIshop Host &middot; Designed by Karo Sharifi<br><span class="foot-brand"><span class="lg-a">ATARI</span><span class="lg-b">shop</span> <span class="dot">&middot;</span> <a href="tel:01102994153">01102994153</a></span></footer>
 <script src="src/main.js" defer></script>
 </body>
 
