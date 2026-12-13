@@ -2,7 +2,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Wobkot PS4 Host Cache</title>
+<title>ATARIshop PS4 Host Cache</title>
 <style>
 html,body{
     margin:0;
@@ -77,13 +77,13 @@ h1{
 </head>
 <body>
 <div id="cache-box">
-    <h1>Wobkot PS4 Host</h1>
+    <h1>ATARIshop PS4 Host</h1>
     <p id="subtitle">Cache</p>
     <div id="status">Preparing cache...</div>
     <div id="detail"></div>
     <div class="bar"><div id="fill"></div></div>
     <div id="percent">0%</div>
-    <a id="back" href="index.html">Back to Wobkot</a>
+    <a id="back" href="index.html">Back to ATARIshop</a>
 </div>
 
 <script>
@@ -106,7 +106,7 @@ h1{
     function finish(msg, info) {
         if (finished) return;
         finished = true;
-        setProgress(100, msg, info || "Opening Wobkot PS4...");
+        setProgress(100, msg, info || "Opening ATARIshop PS4...");
         window.setTimeout(function(){ window.location.replace("index.html"); }, 650);
     }
 
@@ -116,11 +116,11 @@ h1{
     }
 
     app.addEventListener("checking", function(){
-        setProgress(0, "Checking Wobkot PS4 cache...", "Checking the manifest version");
+        setProgress(0, "Checking ATARIshop PS4 cache...", "Checking the manifest version");
     }, false);
 
     app.addEventListener("downloading", function(){
-        setProgress(0, "Caching Wobkot PS4 files...", "Downloading required host files");
+        setProgress(0, "Caching ATARIshop PS4 files...", "Downloading required host files");
     }, false);
 
     app.addEventListener("progress", function(e){
@@ -131,7 +131,7 @@ h1{
     }, false);
 
     app.addEventListener("cached", function(){
-        finish("Cache complete — 100%", "All Wobkot PS4 files are cached");
+        finish("Cache complete — 100%", "All ATARIshop PS4 files are cached");
     }, false);
 
     app.addEventListener("updateready", function(){
@@ -140,12 +140,12 @@ h1{
     }, false);
 
     app.addEventListener("noupdate", function(){
-        finish("Wobkot PS4 cache is up to date — 100%", "No new version is available");
+        finish("ATARIshop PS4 cache is up to date — 100%", "No new version is available");
     }, false);
 
     app.addEventListener("error", function(){
         if (app.status !== app.UNCACHED) {
-            finish("Using existing Wobkot PS4 cache", "Update unavailable; continuing with the saved version");
+            finish("Using existing ATARIshop PS4 cache", "Update unavailable; continuing with the saved version");
         } else {
             setProgress(0, "Cache download failed", "Check the host connection and reload this page");
         }
@@ -156,13 +156,13 @@ h1{
     }, false);
 
     if (window.location.search.indexOf("update=1") !== -1) {
-        setProgress(0, "Updating Wobkot PS4 cache...", "Checking for updated files");
+        setProgress(0, "Updating ATARIshop PS4 cache...", "Checking for updated files");
         window.setTimeout(function(){
             try { app.update(); }
             catch (e) { setProgress(0, "Cache update failed", String(e)); }
         }, 300);
     } else if (app.status === app.IDLE) {
-        finish("Wobkot PS4 cache is ready — 100%", "Using the saved host files");
+        finish("ATARIshop PS4 cache is ready — 100%", "Using the saved host files");
     } else if (app.status === app.UPDATEREADY) {
         try { app.swapCache(); } catch (e) {}
         finish("Cache update complete — 100%", "The new host version is ready");
